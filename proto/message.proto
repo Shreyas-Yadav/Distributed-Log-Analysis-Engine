@@ -1,0 +1,21 @@
+syntax = "proto3";
+option go_package = "./messages";
+
+message Task {
+    bytes  chunk_data = 1;
+    uint64 task_id    = 2;
+}
+
+message Result {
+    uint64              task_id        = 1;
+    map<string, uint64> url_counts     = 2;
+    map<string, uint64> domain_counts  = 3;
+    map<string, uint64> crawler_counts = 4;
+}
+
+message Wrapper {
+    oneof msg {
+        Task   task   = 1;
+        Result result = 2;
+    }
+}
